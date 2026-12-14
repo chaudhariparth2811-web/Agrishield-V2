@@ -1,0 +1,28 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.keras/
+.matplotlib/
+
+# Large local datasets & binary archives (reproducible via dataset_registry.py / dataset_utils.py)
+dataset/raw/
+dataset/processed/
+dataset/train/
+dataset/validation/
+dataset/test/
+dataset/external_test/
+*.zip
+*.rar
+*.7z
+*.parquet
+
+# Large model weights & temporary checkpoints (V1 & V2 metadata/plots kept tracked)
+models/v2/checkpoints/
+*.h5
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.tmp

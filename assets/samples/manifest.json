@@ -1,0 +1,50 @@
+[
+  {
+    "filename": "potato_early_blight_sample_1.jpg",
+    "true_label": "Potato Early Blight",
+    "source": "PlantVillage held-out test split",
+    "original_file": "65f6e2f1-300b-42f0-bcc8-467753411947___RS_Early.B 7591.JPG"
+  },
+  {
+    "filename": "potato_early_blight_sample_2.jpg",
+    "true_label": "Potato Early Blight",
+    "source": "PlantVillage held-out test split",
+    "original_file": "e12f2cbd-6ced-45c5-8d83-96e19b92bfdd___RS_Early.B 8367.JPG"
+  },
+  {
+    "filename": "potato_healthy_sample_1.jpg",
+    "true_label": "Potato Healthy",
+    "source": "PlantVillage held-out test split",
+    "original_file": "7e6c8297-dfe1-4826-826e-01d696cc263b___RS_HL 1863.JPG"
+  },
+  {
+    "filename": "potato_healthy_sample_2.jpg",
+    "true_label": "Potato Healthy",
+    "source": "PlantVillage held-out test split",
+    "original_file": "3c0d6888-c7e1-4cf8-9c25-9a0b8c62ba72___RS_HL 1780.JPG"
+  },
+  {
+    "filename": "tomato_early_blight_sample_1.jpg",
+    "true_label": "Tomato Early Blight",
+    "source": "PlantVillage held-out test split",
+    "original_file": "fcf97241-bd84-4829-b326-72590a3f4f59___RS_Erly.B 7555.JPG"
+  },
+  {
+    "filename": "tomato_early_blight_sample_2.jpg",
+    "true_label": "Tomato Early Blight",
+    "source": "PlantVillage held-out test split",
+    "original_file": "b63549aa-e944-482e-9329-3b1fb95f92c8___RS_Erly.B 9597.JPG"
+  },
+  {
+    "filename": "tomato_healthy_sample_1.jpg",
+    "true_label": "Tomato Healthy",
+    "source": "PlantVillage held-out test split",
+    "original_file": "d984f436-1fde-4221-9563-82f55a42b545___RS_HL 0217.JPG"
+  },
+  {
+    "filename": "tomato_healthy_sample_2.jpg",
+    "true_label": "Tomato Healthy",
+    "source": "PlantVillage held-out test split",
+    "original_file": "cbb3f283-baaa-40b1-9e46-3414d8f74f99___GH_HL Leaf 231.1.JPG"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "classes": [
+    "Potato Early Blight",
+    "Potato Healthy",
+    "Tomato Early Blight",
+    "Tomato Healthy"
+  ],
+  "index_to_class": {
+    "0": "Potato Early Blight",
+    "1": "Potato Healthy",
+    "2": "Tomato Early Blight",
+    "3": "Tomato Healthy"
+  },
+  "class_to_index": {
+    "Potato Early Blight": 0,
+    "Potato Healthy": 1,
+    "Tomato Early Blight": 2,
+    "Tomato Healthy": 3
+  },
+  "image_size": [
+    224,
+    224
+  ],
+  "preprocessing": "mobilenet_v2.preprocess_input ([-1, 1] scaling)"
+}
