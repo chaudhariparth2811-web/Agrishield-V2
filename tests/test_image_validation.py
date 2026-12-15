@@ -15,12 +15,16 @@ from image_validation import (
 
 
 def _textured_leaf_image(size: tuple[int, int] = (224, 224)) -> Image.Image:
-    rng = np.random.default_rng(42)
-    arr = np.zeros((size[1], size[0], 3), dtype=np.uint8)
-    arr[..., 0] = rng.integers(35, 75, size=(size[1], size[0]))
-    arr[..., 1] = rng.integers(110, 185, size=(size[1], size[0]))
-    arr[..., 2] = rng.integers(30, 65, size=(size[1], size[0]))
-    return Image.fromarray(arr, mode="RGB")
+    from PIL import ImageDraw
+
+    img = Image.new("RGB", size, color=(185, 190, 180))
+    draw = ImageDraw.Draw(img)
+    draw.ellipse([30, 25, size[0] - 30, size[1] - 25], fill=(48, 150, 62))
+    draw.line([size[0] // 2, 28, size[0] // 2, size[1] - 28], fill=(120, 195, 110), width=4)
+    for y in range(60, size[1] - 50, 28):
+        draw.line([size[0] // 2, y, 48, y + 18], fill=(110, 185, 100), width=2)
+        draw.line([size[0] // 2, y, size[0] - 48, y + 18], fill=(110, 185, 100), width=2)
+    return img
 
 
 def test_filename_and_upload_metadata_validation():
