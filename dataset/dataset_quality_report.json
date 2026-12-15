@@ -1,0 +1,506 @@
+{
+  "generated_at_utc": "2026-12-15T01:00:18.890846+00:00",
+  "seed": 42,
+  "phash_threshold": 4,
+  "max_per_class": 500,
+  "total_raw_valid": 46969,
+  "corrupted_or_invalid_removed": 4,
+  "exact_duplicates_removed": 807,
+  "near_duplicates_removed": 854,
+  "cross_class_duplicates_removed": 5,
+  "total_processed_images": 19663,
+  "active_classes_count": 46,
+  "imbalance_ratio_max_min": 5.56,
+  "insufficient_coverage_classes": [],
+  "unrecognized_folders_ignored": [
+    "_archives/cotton_extracted",
+    "_archives/hf_cache",
+    "_archives/pv_sparse_git",
+    "_archives/sugarcane_extracted",
+    "_archives/wheat_iari_extracted"
+  ],
+  "per_class": {
+    "Apple Black Rot": {
+      "crop": "Apple",
+      "raw_valid_count": 621,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 3,
+      "unique_clean_count": 618,
+      "processed_selected_count": 500,
+      "unique_groups": 59,
+      "sufficient_coverage": true
+    },
+    "Apple Cedar Apple Rust": {
+      "crop": "Apple",
+      "raw_valid_count": 275,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 275,
+      "processed_selected_count": 275,
+      "unique_groups": 69,
+      "sufficient_coverage": true
+    },
+    "Apple Healthy": {
+      "crop": "Apple",
+      "raw_valid_count": 1645,
+      "exact_duplicates_removed": 7,
+      "near_duplicates_removed": 3,
+      "unique_clean_count": 1635,
+      "processed_selected_count": 500,
+      "unique_groups": 55,
+      "sufficient_coverage": true
+    },
+    "Apple Scab": {
+      "crop": "Apple",
+      "raw_valid_count": 630,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 630,
+      "processed_selected_count": 500,
+      "unique_groups": 87,
+      "sufficient_coverage": true
+    },
+    "Banana Healthy": {
+      "crop": "Banana",
+      "raw_valid_count": 154,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 154,
+      "processed_selected_count": 154,
+      "unique_groups": 154,
+      "sufficient_coverage": true
+    },
+    "Banana Sigatoka": {
+      "crop": "Banana",
+      "raw_valid_count": 320,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 320,
+      "processed_selected_count": 320,
+      "unique_groups": 320,
+      "sufficient_coverage": true
+    },
+    "Cotton Bacterial Blight": {
+      "crop": "Cotton",
+      "raw_valid_count": 250,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 250,
+      "processed_selected_count": 250,
+      "unique_groups": 250,
+      "sufficient_coverage": true
+    },
+    "Cotton Healthy": {
+      "crop": "Cotton",
+      "raw_valid_count": 257,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 2,
+      "unique_clean_count": 255,
+      "processed_selected_count": 255,
+      "unique_groups": 255,
+      "sufficient_coverage": true
+    },
+    "Cotton Leaf Curl Disease": {
+      "crop": "Cotton",
+      "raw_valid_count": 431,
+      "exact_duplicates_removed": 5,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 426,
+      "processed_selected_count": 426,
+      "unique_groups": 426,
+      "sufficient_coverage": true
+    },
+    "Grape Black Rot": {
+      "crop": "Grape",
+      "raw_valid_count": 1180,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 1,
+      "unique_clean_count": 1179,
+      "processed_selected_count": 500,
+      "unique_groups": 125,
+      "sufficient_coverage": true
+    },
+    "Grape Esca": {
+      "crop": "Grape",
+      "raw_valid_count": 1383,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 3,
+      "unique_clean_count": 1380,
+      "processed_selected_count": 500,
+      "unique_groups": 126,
+      "sufficient_coverage": true
+    },
+    "Grape Healthy": {
+      "crop": "Grape",
+      "raw_valid_count": 423,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 1,
+      "unique_clean_count": 422,
+      "processed_selected_count": 422,
+      "unique_groups": 422,
+      "sufficient_coverage": true
+    },
+    "Grape Leaf Blight": {
+      "crop": "Grape",
+      "raw_valid_count": 1076,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 1076,
+      "processed_selected_count": 500,
+      "unique_groups": 125,
+      "sufficient_coverage": true
+    },
+    "Maize Common Rust": {
+      "crop": "Maize",
+      "raw_valid_count": 1192,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 1192,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Maize Gray Leaf Spot": {
+      "crop": "Maize",
+      "raw_valid_count": 513,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 513,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Maize Healthy": {
+      "crop": "Maize",
+      "raw_valid_count": 1162,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 3,
+      "unique_clean_count": 1159,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Maize Northern Leaf Blight": {
+      "crop": "Maize",
+      "raw_valid_count": 985,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 2,
+      "unique_clean_count": 983,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Pepper Bacterial Spot": {
+      "crop": "Pepper",
+      "raw_valid_count": 997,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 2,
+      "unique_clean_count": 995,
+      "processed_selected_count": 500,
+      "unique_groups": 85,
+      "sufficient_coverage": true
+    },
+    "Pepper Healthy": {
+      "crop": "Pepper",
+      "raw_valid_count": 1478,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 11,
+      "unique_clean_count": 1467,
+      "processed_selected_count": 500,
+      "unique_groups": 53,
+      "sufficient_coverage": true
+    },
+    "Potato Early Blight": {
+      "crop": "Potato",
+      "raw_valid_count": 1000,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 2,
+      "unique_clean_count": 998,
+      "processed_selected_count": 500,
+      "unique_groups": 125,
+      "sufficient_coverage": true
+    },
+    "Potato Healthy": {
+      "crop": "Potato",
+      "raw_valid_count": 152,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 152,
+      "processed_selected_count": 152,
+      "unique_groups": 36,
+      "sufficient_coverage": true
+    },
+    "Potato Late Blight": {
+      "crop": "Potato",
+      "raw_valid_count": 1000,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 1,
+      "unique_clean_count": 999,
+      "processed_selected_count": 500,
+      "unique_groups": 125,
+      "sufficient_coverage": true
+    },
+    "Rice Bacterial Leaf Blight": {
+      "crop": "Rice",
+      "raw_valid_count": 638,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 28,
+      "unique_clean_count": 610,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Rice Brown Spot": {
+      "crop": "Rice",
+      "raw_valid_count": 638,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 19,
+      "unique_clean_count": 619,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Rice Healthy": {
+      "crop": "Rice",
+      "raw_valid_count": 603,
+      "exact_duplicates_removed": 6,
+      "near_duplicates_removed": 23,
+      "unique_clean_count": 574,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Rice Leaf Blast": {
+      "crop": "Rice",
+      "raw_valid_count": 638,
+      "exact_duplicates_removed": 1,
+      "near_duplicates_removed": 70,
+      "unique_clean_count": 567,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Soybean Bacterial Blight": {
+      "crop": "Soybean",
+      "raw_valid_count": 99,
+      "exact_duplicates_removed": 2,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 97,
+      "processed_selected_count": 97,
+      "unique_groups": 97,
+      "sufficient_coverage": true
+    },
+    "Soybean Healthy": {
+      "crop": "Soybean",
+      "raw_valid_count": 5187,
+      "exact_duplicates_removed": 1,
+      "near_duplicates_removed": 511,
+      "unique_clean_count": 4675,
+      "processed_selected_count": 500,
+      "unique_groups": 67,
+      "sufficient_coverage": true
+    },
+    "Soybean Rust": {
+      "crop": "Soybean",
+      "raw_valid_count": 96,
+      "exact_duplicates_removed": 6,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 90,
+      "processed_selected_count": 90,
+      "unique_groups": 90,
+      "sufficient_coverage": true
+    },
+    "Sugarcane Healthy": {
+      "crop": "Sugarcane",
+      "raw_valid_count": 522,
+      "exact_duplicates_removed": 46,
+      "near_duplicates_removed": 4,
+      "unique_clean_count": 472,
+      "processed_selected_count": 472,
+      "unique_groups": 472,
+      "sufficient_coverage": true
+    },
+    "Sugarcane Mosaic Disease": {
+      "crop": "Sugarcane",
+      "raw_valid_count": 462,
+      "exact_duplicates_removed": 86,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 376,
+      "processed_selected_count": 376,
+      "unique_groups": 376,
+      "sufficient_coverage": true
+    },
+    "Sugarcane Red Rot": {
+      "crop": "Sugarcane",
+      "raw_valid_count": 518,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 11,
+      "unique_clean_count": 507,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Sugarcane Rust": {
+      "crop": "Sugarcane",
+      "raw_valid_count": 514,
+      "exact_duplicates_removed": 67,
+      "near_duplicates_removed": 4,
+      "unique_clean_count": 443,
+      "processed_selected_count": 443,
+      "unique_groups": 443,
+      "sufficient_coverage": true
+    },
+    "Tomato Bacterial Spot": {
+      "crop": "Tomato",
+      "raw_valid_count": 2127,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 5,
+      "unique_clean_count": 2122,
+      "processed_selected_count": 500,
+      "unique_groups": 126,
+      "sufficient_coverage": true
+    },
+    "Tomato Early Blight": {
+      "crop": "Tomato",
+      "raw_valid_count": 1000,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 1000,
+      "processed_selected_count": 500,
+      "unique_groups": 126,
+      "sufficient_coverage": true
+    },
+    "Tomato Healthy": {
+      "crop": "Tomato",
+      "raw_valid_count": 1591,
+      "exact_duplicates_removed": 6,
+      "near_duplicates_removed": 7,
+      "unique_clean_count": 1578,
+      "processed_selected_count": 500,
+      "unique_groups": 245,
+      "sufficient_coverage": true
+    },
+    "Tomato Late Blight": {
+      "crop": "Tomato",
+      "raw_valid_count": 1909,
+      "exact_duplicates_removed": 8,
+      "near_duplicates_removed": 1,
+      "unique_clean_count": 1900,
+      "processed_selected_count": 500,
+      "unique_groups": 323,
+      "sufficient_coverage": true
+    },
+    "Tomato Leaf Mold": {
+      "crop": "Tomato",
+      "raw_valid_count": 952,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 1,
+      "unique_clean_count": 951,
+      "processed_selected_count": 500,
+      "unique_groups": 126,
+      "sufficient_coverage": true
+    },
+    "Tomato Mosaic Virus": {
+      "crop": "Tomato",
+      "raw_valid_count": 373,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 1,
+      "unique_clean_count": 372,
+      "processed_selected_count": 372,
+      "unique_groups": 372,
+      "sufficient_coverage": true
+    },
+    "Tomato Septoria Leaf Spot": {
+      "crop": "Tomato",
+      "raw_valid_count": 1771,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 1771,
+      "processed_selected_count": 500,
+      "unique_groups": 278,
+      "sufficient_coverage": true
+    },
+    "Tomato Spider Mite Damage": {
+      "crop": "Tomato",
+      "raw_valid_count": 1676,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 5,
+      "unique_clean_count": 1671,
+      "processed_selected_count": 500,
+      "unique_groups": 126,
+      "sufficient_coverage": true
+    },
+    "Tomato Target Spot": {
+      "crop": "Tomato",
+      "raw_valid_count": 1404,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 1404,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Tomato Yellow Leaf Curl Virus": {
+      "crop": "Tomato",
+      "raw_valid_count": 5357,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 27,
+      "unique_clean_count": 5330,
+      "processed_selected_count": 500,
+      "unique_groups": 299,
+      "sufficient_coverage": true
+    },
+    "Wheat Brown Rust": {
+      "crop": "Wheat",
+      "raw_valid_count": 625,
+      "exact_duplicates_removed": 252,
+      "near_duplicates_removed": 22,
+      "unique_clean_count": 351,
+      "processed_selected_count": 351,
+      "unique_groups": 351,
+      "sufficient_coverage": true
+    },
+    "Wheat Healthy": {
+      "crop": "Wheat",
+      "raw_valid_count": 937,
+      "exact_duplicates_removed": 314,
+      "near_duplicates_removed": 81,
+      "unique_clean_count": 542,
+      "processed_selected_count": 500,
+      "unique_groups": 500,
+      "sufficient_coverage": true
+    },
+    "Wheat Yellow Rust": {
+      "crop": "Wheat",
+      "raw_valid_count": 208,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0,
+      "unique_clean_count": 208,
+      "processed_selected_count": 208,
+      "unique_groups": 208,
+      "sufficient_coverage": true
+    }
+  },
+  "corrupted_samples": [
+    {
+      "path": "D:\\AgriShield_V2\\dataset\\raw\\soybean_mendeley\\Soybean Rust\\RUST(69).jpg",
+      "class": "Soybean Rust",
+      "reason": "invalid_or_corrupt"
+    },
+    {
+      "path": "D:\\AgriShield_V2\\dataset\\raw\\soybean_mendeley\\Soybean Rust\\RUST(84).jpg",
+      "class": "Soybean Rust",
+      "reason": "invalid_or_corrupt"
+    },
+    {
+      "path": "D:\\AgriShield_V2\\dataset\\raw\\soybean_mendeley\\Soybean Rust\\RUST(92).jpg",
+      "class": "Soybean Rust",
+      "reason": "invalid_or_corrupt"
+    },
+    {
+      "path": "D:\\AgriShield_V2\\dataset\\raw\\wheat_combined\\Wheat Brown Rust\\iari_221.jpg",
+      "class": "Wheat Brown Rust",
+      "reason": "invalid_or_corrupt"
+    }
+  ]
+}

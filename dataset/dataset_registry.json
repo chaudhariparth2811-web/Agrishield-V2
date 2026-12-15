@@ -1,0 +1,270 @@
+{
+  "schema_version": "2.0",
+  "updated_at_utc": "2026-12-15T00:46:14.503048+00:00",
+  "total_datasets": 10,
+  "total_registered_images": 46556,
+  "datasets": [
+    {
+      "dataset_id": "plantvillage",
+      "dataset_name": "PlantVillage Leaf Disease Dataset (Color + Leaf Map)",
+      "source_url": "https://huggingface.co/datasets/mohanty/PlantVillage",
+      "doi": "10.48550/arXiv.1511.08060",
+      "license": "CC0-1.0 / Public Domain (spMohanty/PlantVillage-Dataset)",
+      "supported_crops": [
+        "Apple",
+        "Grape",
+        "Maize",
+        "Pepper",
+        "Potato",
+        "Soybean",
+        "Tomato"
+      ],
+      "supported_diseases": [
+        "Apple Apple Scab",
+        "Apple Black Rot",
+        "Apple Cedar Apple Rust",
+        "Apple Healthy",
+        "Grape Black Rot",
+        "Grape Esca",
+        "Grape Leaf Blight",
+        "Grape Healthy",
+        "Maize Common Rust",
+        "Maize Gray Leaf Spot",
+        "Maize Northern Leaf Blight",
+        "Maize Healthy",
+        "Pepper Bacterial Spot",
+        "Pepper Healthy",
+        "Potato Early Blight",
+        "Potato Late Blight",
+        "Potato Healthy",
+        "Soybean Healthy",
+        "Tomato Bacterial Spot",
+        "Tomato Early Blight",
+        "Tomato Healthy",
+        "Tomato Late Blight",
+        "Tomato Leaf Mold",
+        "Tomato Mosaic Virus",
+        "Tomato Septoria Leaf Spot",
+        "Tomato Spider Mite Damage",
+        "Tomato Target Spot",
+        "Tomato Yellow Leaf Curl Virus"
+      ],
+      "number_of_images": 38962,
+      "image_quality": "256x256 standardized laboratory studio photographs on uniform gray/tan backgrounds.",
+      "dataset_limitations": "Captured in controlled studio conditions with detached single leaves; real-world field lighting, cluttered soil/canopy backgrounds, and overlapping leaves can reduce generalization. Includes official leaf-map.json grouping to prevent same-leaf leakage across splits.",
+      "download_date": "2026-12-14",
+      "local_path": "D:\\AgriShield_V2\\dataset\\raw\\plantvillage",
+      "status": "downloaded",
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "cotton_sar_cld_2024",
+      "dataset_name": "SAR-CLD-2024: Cotton Leaf Disease Dataset (Original Un-Augmented)",
+      "source_url": "https://data.mendeley.com/datasets/b3jy2p6k8w/2",
+      "doi": "10.17632/b3jy2p6k8w.2",
+      "license": "CC BY 4.0",
+      "supported_crops": [
+        "Cotton"
+      ],
+      "supported_diseases": [
+        "Cotton Healthy",
+        "Cotton Bacterial Blight",
+        "Cotton Leaf Curl Disease"
+      ],
+      "number_of_images": 938,
+      "image_quality": "Field-captured smartphone RGB photographs in natural agricultural lighting.",
+      "dataset_limitations": "Only Original Dataset.zip is used (Augmented Dataset.zip excluded to avoid split leakage). Cotton Leaf Curl viral severity overlaps visually with nutrient/jassid stress in late stages.",
+      "download_date": "2026-12-15",
+      "local_path": "D:\\AgriShield_V2\\dataset\\raw\\cotton_sar_cld_2024",
+      "status": "downloaded",
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "rice_disease_bangladesh_agml",
+      "dataset_name": "Rice Disease Classification Bangladesh (AgML Raw Split)",
+      "source_url": "https://huggingface.co/datasets/Project-AgML/rice_disease_classification_bangladesh",
+      "doi": "AgML/rice_disease_classification_bangladesh",
+      "license": "CC BY 4.0",
+      "supported_crops": [
+        "Rice"
+      ],
+      "supported_diseases": [
+        "Rice Healthy",
+        "Rice Leaf Blast"
+      ],
+      "number_of_images": 603,
+      "image_quality": "High-resolution RGB field photographs (raw config only, augmented excluded).",
+      "dataset_limitations": "Collected primarily in Bangladesh paddy fields; regional cultivar coloration varies.",
+      "download_date": "2026-12-15",
+      "local_path": "D:\\AgriShield_V2\\dataset\\raw\\rice_agml",
+      "status": "downloaded",
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "rice_leaf_india_agml",
+      "dataset_name": "Rice Leaf Disease Classification 2 / Sethy Field Dataset",
+      "source_url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_disease_classification_2",
+      "doi": "AgML/rice_leaf_disease_classification_2",
+      "license": "CC BY 4.0",
+      "supported_crops": [
+        "Rice"
+      ],
+      "supported_diseases": [
+        "Rice Bacterial Leaf Blight",
+        "Rice Brown Spot",
+        "Rice Leaf Blast"
+      ],
+      "number_of_images": 1914,
+      "image_quality": "Natural agricultural field RGB images of rice leaves across 3 disease classes.",
+      "dataset_limitations": "Early-stage Brown Spot and narrow leaf lesions may overlap visually with Blast.",
+      "download_date": "2026-12-15",
+      "local_path": "D:\\AgriShield_V2\\dataset\\raw\\rice_agml",
+      "status": "downloaded",
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "sugarcane_daphal_2022",
+      "dataset_name": "Sugarcane Leaf Disease Dataset (Daphal & Koli, 2022)",
+      "source_url": "https://data.mendeley.com/datasets/9424skmnrk/1",
+      "doi": "10.17632/9424skmnrk.1",
+      "license": "CC BY 4.0",
+      "supported_crops": [
+        "Sugarcane"
+      ],
+      "supported_diseases": [
+        "Sugarcane Healthy",
+        "Sugarcane Red Rot",
+        "Sugarcane Rust",
+        "Sugarcane Mosaic Disease"
+      ],
+      "number_of_images": 2016,
+      "image_quality": "Smartphone RGB photographs captured in Maharashtra, India fields under natural light.",
+      "dataset_limitations": "Red Rot diagnosis from leaf/midrib photographs alone is preliminary; definitive field confirmation requires splitting the sugarcane stalk to inspect internal red pith and white bands.",
+      "download_date": "2026-12-15",
+      "local_path": "D:\\AgriShield_V2\\dataset\\raw\\sugarcane_daphal",
+      "status": "downloaded",
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "banana_agml",
+      "dataset_name": "Banana Leaf Disease Images (Genet et al. / AgML)",
+      "source_url": "https://huggingface.co/datasets/Project-AgML/banana_leaf_disease_classification",
+      "doi": "10.17632/rjykr62kdh.1",
+      "license": "CC BY 4.0",
+      "supported_crops": [
+        "Banana"
+      ],
+      "supported_diseases": [
+        "Banana Healthy",
+        "Banana Sigatoka"
+      ],
+      "number_of_images": 474,
+      "image_quality": "Field RGB photographs of banana leaves with Healthy and Sigatoka categories.",
+      "dataset_limitations": "Dataset labels Sigatoka collectively; Black Sigatoka (Pseudocercospora fijiensis) and Yellow Sigatoka (Pseudocercospora musae) are consolidated into 'Banana Sigatoka' because macroscopic single-leaf RGB separation without microscopic examination is unreliable.",
+      "download_date": "2026-12-15",
+      "local_path": "D:\\AgriShield_V2\\dataset\\raw\\banana_agml",
+      "status": "downloaded",
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "soybean_multiclass_mendeley",
+      "dataset_name": "Multi-Class Soybean Leaf Disease Dataset (Thorwat et al.)",
+      "source_url": "https://data.mendeley.com/datasets/6fhphxg297/2",
+      "doi": "10.17632/6fhphxg297.2",
+      "license": "CC BY 4.0",
+      "supported_crops": [
+        "Soybean"
+      ],
+      "supported_diseases": [
+        "Soybean Healthy",
+        "Soybean Bacterial Blight",
+        "Soybean Rust"
+      ],
+      "number_of_images": 295,
+      "image_quality": "High-resolution real-time field RGB photographs of soybean leaves.",
+      "dataset_limitations": "Field subset contains ~97-99 raw images per disease class (supplemented for Soybean Healthy by PlantVillage); early rust pustules may require underside leaf magnification.",
+      "download_date": "2026-12-15",
+      "local_path": "D:\\AgriShield_V2\\dataset\\raw\\soybean_mendeley",
+      "status": "downloaded",
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "wheat_ethiopia_agml",
+      "dataset_name": "Bread Wheat Leaf Disease Dataset (Ethiopia Stripe Rust & Healthy)",
+      "source_url": "https://huggingface.co/datasets/InriaXagriscienceFM/bread_wheat_wheat_leaf_ethiopia_stripe_rust_classification",
+      "doi": "10.17632/wgd66f8n6h.1",
+      "license": "CC BY 4.0",
+      "supported_crops": [
+        "Wheat"
+      ],
+      "supported_diseases": [
+        "Wheat Healthy",
+        "Wheat Yellow Rust"
+      ],
+      "number_of_images": 310,
+      "image_quality": "High-resolution natural field RGB images of bread wheat leaves.",
+      "dataset_limitations": "Moderate sample count (~100-200 images per class); natural field clutter present.",
+      "download_date": "2026-12-15",
+      "local_path": "D:\\AgriShield_V2\\dataset\\raw\\wheat_combined",
+      "status": "downloaded",
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "wheat_leaf_rust_iari",
+      "dataset_name": "Wheat Nitrogen Deficiency and Leaf Rust Dataset (IARI)",
+      "source_url": "https://data.mendeley.com/datasets/th422bg4yd/1",
+      "doi": "10.17632/th422bg4yd.1",
+      "license": "CC BY 4.0",
+      "supported_crops": [
+        "Wheat"
+      ],
+      "supported_diseases": [
+        "Wheat Healthy",
+        "Wheat Brown Rust"
+      ],
+      "number_of_images": 859,
+      "image_quality": "Controlled field RGB camera (Sony IMX363) images from IARI Rabi 2019-20 trials.",
+      "dataset_limitations": "Only control (healthy) and leaf/brown rust categories used; nitrogen-deficiency class excluded.",
+      "download_date": "2026-12-15",
+      "local_path": "D:\\AgriShield_V2\\dataset\\raw\\wheat_combined",
+      "status": "downloaded",
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "plantdoc_external_test",
+      "dataset_name": "PlantDoc Real-World Field Test Dataset",
+      "source_url": "https://github.com/pratikkayal/PlantDoc-Dataset",
+      "doi": "10.1145/3371158.3371196",
+      "license": "CC BY 4.0",
+      "supported_crops": [
+        "Apple",
+        "Grape",
+        "Maize",
+        "Pepper",
+        "Potato",
+        "Soybean",
+        "Tomato"
+      ],
+      "supported_diseases": [
+        "External real-world validation across overlapping PlantVillage classes"
+      ],
+      "number_of_images": 185,
+      "image_quality": "In-the-wild internet/field photographs with varied lighting, angles, and backgrounds.",
+      "dataset_limitations": "Used strictly as an isolated external test set (never used in training or validation).",
+      "download_date": "2026-12-15",
+      "local_path": "D:\\AgriShield_V2\\dataset\\external_test",
+      "status": "downloaded",
+      "notes": "",
+      "extra": {}
+    }
+  ]
+}

@@ -1,123 +1,92 @@
-# AgriShield: Early Blight Detection in Crops
+# AgriShield v2.0: Multi-Crop & Multi-Disease AI Detection System
 
-**AgriShield** is a B.Tech Computer Science & Engineering (CSE) deep learning web application built with **Python, Streamlit, TensorFlow/Keras (MobileNetV2 transfer learning), NumPy, and Pillow**. It provides rapid foliar screening for Tomato and Potato leaves across four classes from the **PlantVillage** dataset:
+**AgriShield v2.0** is an offline-capable B.Tech Computer Science & Engineering (CSE) deep learning web application built with **Python, Streamlit, TensorFlow/Keras (MobileNetV2 transfer learning), NumPy, Pillow, ImageHash, and ReportLab**. It expands the Version 1.0 Tomato/Potato Early Blight prototype (`D:\AgriShield_V1_Backup`) into a **12-crop, 46-class** foliar disease screening and agronomic decision-support platform.
 
-- **Potato Healthy** (`Potato___healthy`)
-- **Potato Early Blight** (`Potato___Early_blight`)
-- **Tomato Healthy** (`Tomato___healthy`)
-- **Tomato Early Blight** (`Tomato___Early_blight`)
-
-> **Transparency Principle:** AgriShield never fabricates evaluation metrics or simulates predictions. If a trained model is unavailable in `models/`, the UI disables predictions and shows clear setup instructions.
+> **Transparency Principle:** AgriShield never fabricates metrics or simulates predictions. Independent unseen test performance, PlantDoc real-world domain-shift results, and per-category limitations are reported directly from verified artifacts in `models/v2/`.
 
 ---
 
-## Key Features
+## Supported Crops & Categories (12 Crops, 46 Classes)
 
-1. **Green & White Agriculture-Themed Responsive UI (`app.py`)**
-   - Project homepage introduction and live model readiness indicator.
-   - Upload `JPG`, `JPEG`, or `PNG` crop leaf images with instant image preview.
-   - Real CNN prediction using a genuinely trained MobileNetV2 transfer learning model.
-   - Confidence score, sorted 4-class probability distribution, and multi-tier uncertainty warnings for low-confidence or ambiguous inputs.
-   - Agronomic disease overview, visual symptom checklist, prevention guidance, and general non-prescriptive action recommendations.
-   - Dedicated **Methodology**, **Model Performance**, and **About & Setup Guide** tabs.
-   - Legitimate PlantVillage demonstration samples (copied from the held-out test split when available).
-2. **Reproducible ML Pipeline (`train_model.py` & `dataset_utils.py`)**
-   - Deterministic stratified **70% Train / 15% Validation / 15% Independent Test** split.
-   - Consistent `224x224` RGB + `mobilenet_v2.preprocess_input` (`[-1, 1]`) preprocessing shared across training and inference.
-   - Balanced class weights to handle PlantVillage class imbalance (e.g., fewer `Potato Healthy` samples).
-   - Two-stage transfer learning (frozen ImageNet backbone + optional top-layer fine-tuning with frozen BatchNorm), `EarlyStopping`, `ReduceLROnPlateau`, and `ModelCheckpoint`.
-   - Automatic generation of `models/agrishield_mobilenetv2.keras`, `models/class_labels.json`, `models/metrics.json`, `models/training_history.png`, and `models/confusion_matrix.png`.
-3. **Google Colab Training Notebook (`notebooks/AgriShield_Colab_Training.ipynb`)**
-   - Run training on a free Colab T4 GPU and download `agrishield_models.zip` directly into `models/`.
+| Crop | Classes | Count |
+|---|---|---:|
+| **Apple** | Healthy, Apple Scab, Black Rot, Cedar Apple Rust | 4 |
+| **Banana** | Healthy, Sigatoka *(Black/Yellow Sigatoka consolidated)* | 2 |
+| **Cotton** | Healthy, Bacterial Blight, Leaf Curl Disease | 3 |
+| **Grape** | Healthy, Black Rot, Esca, Leaf Blight | 4 |
+| **Maize** | Healthy, Common Rust, Northern Leaf Blight, Gray Leaf Spot | 4 |
+| **Pepper** | Healthy, Bacterial Spot | 2 |
+| **Potato** | Healthy, Early Blight, Late Blight | 3 |
+| **Rice** | Healthy, Bacterial Leaf Blight, Brown Spot, Leaf Blast | 4 |
+| **Soybean** | Healthy, Bacterial Blight, Rust | 3 |
+| **Sugarcane** | Healthy, Mosaic Disease, Red Rot *(leaf/midrib screening)*, Rust | 4 |
+| **Tomato** | Healthy, Bacterial Spot, Early Blight, Late Blight, Leaf Mold, Mosaic Virus, Septoria Leaf Spot, Spider Mite Damage, Target Spot, Yellow Leaf Curl Virus | 10 |
+| **Wheat** | Healthy, Brown Rust, Yellow Rust | 3 |
 
 ---
 
-## Project Structure
+## Key Verified Results (Version 2.0)
+
+- **Curated Dataset:** `46,969` raw valid images cleaned (`4` corrupt, `807` exact duplicates, `854` near-duplicates removed) -> **`19,663`** curated images (`13,817` train / `2,998` validation / `2,848` unseen test).
+- **V2 Model (`MobileNetV2`, `24.65 MB`):**
+  - **Unseen Test Accuracy:** **90.98%** (`2,848` test images across 46 classes)
+  - **Macro F1:** **90.51%** | **Weighted F1:** **90.90%**
+  - **External Real-World Domain Test (`PlantDoc`, 185 images / 21 classes):** `14.59%` accuracy (`17.45%` Macro F1), documenting studio-to-field domain shift.
+- **V1 Historical Baseline (Preserved in `models/v1/` & `D:\AgriShield_V1_Backup`):** `98.93%` test accuracy on 4 Tomato/Potato classes (`3,743` images).
+
+---
+
+## Project Architecture
 
 ```text
-AgriShield/
-├── app.py                              # Streamlit web application
-├── config.py                           # Paths, canonical class names, thresholds
-├── dataset_utils.py                    # PlantVillage downloader, validator, 70/15/15 splitter
-├── disease_info.py                     # Symptoms, prevention, and action guidance
-├── predict.py                          # Preprocessing, model loading, inference & uncertainty
-├── train_model.py                      # MobileNetV2 training & independent test evaluation
-├── requirements.txt                    # Python dependencies
-├── README.md                           # Project documentation
-├── .streamlit/
-│   └── config.toml                     # Streamlit green & white theme configuration
-├── notebooks/
-│   └── AgriShield_Colab_Training.ipynb # Google Colab GPU training notebook
-├── models/                             # Saved model, class_labels.json, metrics, plots
-├── dataset/                            # raw/, train/, val/, test/ splits
-├── assets/
-│   └── samples/                        # Held-out PlantVillage demo images + manifest.json
-└── tests/                              # Automated pytest test suite
+AgriShield_V2/
+├── app.py                              # Multi-crop Streamlit responsive web UI
+├── config.py                           # V1/V2 paths, 46-class taxonomy, OOD thresholds
+├── dataset_registry.py                 # 10-source provenance registry, disk checks, resumable download
+├── dataset_utils.py                    # Ingestion, SHA-256 & pHash deduplication, grouped 70/15/15 split
+├── image_validation.py                 # File security, blur/brightness/foliage gate, OOD entropy rejection
+├── model_registry.py                   # V1 & V2 artifact validation and version registry
+├── predict.py                          # Architecture-matched preprocessing, inference & mismatch handling
+├── train_model.py                      # Hardware check, 2-stage transfer learning, checkpoints
+├── evaluate_model.py                   # Unseen test, crop-wise, latency & PlantDoc evaluation
+├── disease_info.py                     # Unified offline agronomic knowledge interface
+├── recommendation_engine.py            # Treatment, healthy care, and inconclusive advice engine
+├── report_generator.py                 # Offline ReportLab A4 PDF diagnosis & inconclusive reports
+├── knowledge_base/                     # Modular 46-class ICAR/extension records & references
+├── documentation/                      # Project report, UML/DFD diagrams, installation & user manual
+├── notebooks/                          # V1 & V2 Google Colab T4 GPU training notebooks
+├── models/
+│   ├── v1/                             # Preserved V1 4-class prototype artifacts
+│   └── v2/                             # V2 46-class model, metrics, confusion matrix & metadata
+├── assets/samples/                     # 46 held-out offline demo samples + manifest.json
+├── tests/                              # 26 automated pytest regression & integration tests
+├── START_AGRISHIELD.bat                # One-click Windows offline launcher
+├── CHANGELOG.md
+└── requirements.txt
 ```
 
 ---
 
-## Obtaining the PlantVillage Dataset
+## Quick Start (Windows PowerShell)
 
-AgriShield targets the 4 Tomato/Potato Early Blight & Healthy folders from the open-access **PlantVillage** dataset (Hughes & Salathé):
-
-- **Option 1 — Automated Downloader (Official PlantVillage GitHub):**
-  Fetches `Potato___Early_blight`, `Potato___healthy`, `Tomato___Early_blight`, and `Tomato___healthy` from [`spMohanty/PlantVillage-Dataset`](https://github.com/spMohanty/PlantVillage-Dataset) (`raw/color/`) and creates stratified splits:
-  ```powershell
-  python dataset_utils.py --download --split --export-samples
-  ```
-- **Option 2 — Manual Download (Kaggle / Mendeley Data):**
-  1. Download PlantVillage from [Kaggle](https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset) or [Mendeley Data](https://data.mendeley.com/datasets/tywbtsjrjv/1).
-  2. Place the 4 class folders inside `dataset/raw/`:
-     - `dataset/raw/Potato___Early_blight/`
-     - `dataset/raw/Potato___healthy/`
-     - `dataset/raw/Tomato___Early_blight/`
-     - `dataset/raw/Tomato___healthy/`
-  3. Create stratified splits and export held-out demo samples:
-     ```powershell
-     python dataset_utils.py --split --export-samples
-     ```
-
----
-
-## Local Setup & Execution (Windows PowerShell)
-
-1. **Create and activate a virtual environment:**
+1. **Activate virtual environment & verify dependencies:**
    ```powershell
-   python -m venv .venv
+   cd D:\AgriShield_V2
    .\.venv\Scripts\Activate.ps1
    ```
-
-2. **Install dependencies:**
+2. **Run automated tests (26 tests):**
    ```powershell
-   pip install -r requirements.txt
+   .\.venv\Scripts\python.exe -m pytest -v
    ```
-
-3. **Prepare the dataset & train the model locally** *(or skip to Step 4 if using Google Colab)*:
-   ```powershell
-   python dataset_utils.py --download --split --export-samples
-   python train_model.py
-   ```
-   *(Optional quick run with fewer epochs: `python train_model.py --epochs 8 --fine-tune-epochs 4`)*
-
-4. **Using Google Colab instead of local CPU training:**
-   - Open `notebooks/AgriShield_Colab_Training.ipynb` in Google Colab with **T4 GPU** enabled.
-   - Run all cells and download `agrishield_models.zip`.
-   - Extract the files into `AgriShield/models/` so `agrishield_mobilenetv2.keras`, `class_labels.json`, `metrics.json`, `training_history.png`, and `confusion_matrix.png` sit inside `models/`.
-
-5. **Run automated tests:**
-   ```powershell
-   pytest -v
-   ```
-
-6. **Launch the Streamlit web application:**
-   ```powershell
-   streamlit run app.py
-   ```
-   Open the local URL shown in your terminal (typically `http://localhost:8501`).
+3. **Launch AgriShield v2.0 offline web app:**
+   - Double-click `START_AGRISHIELD.bat`, **or** run:
+     ```powershell
+     .\.venv\Scripts\python.exe -m streamlit run app.py
+     ```
+   - Open `http://localhost:8501` in your browser.
 
 ---
 
 ## Disclaimer
 
-AgriShield is built for academic demonstration and preliminary leaf screening. Predictions should be cross-checked visually and confirmed by a qualified agronomist or local agricultural extension service before applying chemical treatments.
+AgriShield v2.0 is designed for academic demonstration and preliminary foliar disease screening. Always verify predictions visually and consult a qualified agronomist or local agricultural extension service before applying chemical treatments.

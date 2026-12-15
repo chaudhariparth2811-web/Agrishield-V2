@@ -1,50 +1,324 @@
 [
   {
-    "filename": "potato_early_blight_sample_1.jpg",
-    "true_label": "Potato Early Blight",
-    "source": "PlantVillage held-out test split",
-    "original_file": "65f6e2f1-300b-42f0-bcc8-467753411947___RS_Early.B 7591.JPG"
+    "filename": "apple_black_rot_sample_1.jpg",
+    "crop": "Apple",
+    "true_label": "Apple Black Rot",
+    "source": "Held-out independent test split",
+    "original_file": "apple_black_rot_00163.jpg"
   },
   {
-    "filename": "potato_early_blight_sample_2.jpg",
+    "filename": "apple_cedar_apple_rust_sample_1.jpg",
+    "crop": "Apple",
+    "true_label": "Apple Cedar Apple Rust",
+    "source": "Held-out independent test split",
+    "original_file": "apple_cedar_apple_rust_00132.jpg"
+  },
+  {
+    "filename": "apple_healthy_sample_1.jpg",
+    "crop": "Apple",
+    "true_label": "Apple Healthy",
+    "source": "Held-out independent test split",
+    "original_file": "apple_healthy_00317.jpg"
+  },
+  {
+    "filename": "apple_scab_sample_1.jpg",
+    "crop": "Apple",
+    "true_label": "Apple Scab",
+    "source": "Held-out independent test split",
+    "original_file": "apple_scab_00356.jpg"
+  },
+  {
+    "filename": "banana_healthy_sample_1.jpg",
+    "crop": "Banana",
+    "true_label": "Banana Healthy",
+    "source": "Held-out independent test split",
+    "original_file": "banana_healthy_00012.jpg"
+  },
+  {
+    "filename": "banana_sigatoka_sample_1.jpg",
+    "crop": "Banana",
+    "true_label": "Banana Sigatoka",
+    "source": "Held-out independent test split",
+    "original_file": "banana_sigatoka_00020.jpg"
+  },
+  {
+    "filename": "cotton_bacterial_blight_sample_1.jpg",
+    "crop": "Cotton",
+    "true_label": "Cotton Bacterial Blight",
+    "source": "Held-out independent test split",
+    "original_file": "cotton_bacterial_blight_00003.jpg"
+  },
+  {
+    "filename": "cotton_healthy_sample_1.jpg",
+    "crop": "Cotton",
+    "true_label": "Cotton Healthy",
+    "source": "Held-out independent test split",
+    "original_file": "cotton_healthy_00239.jpg"
+  },
+  {
+    "filename": "cotton_leaf_curl_disease_sample_1.jpg",
+    "crop": "Cotton",
+    "true_label": "Cotton Leaf Curl Disease",
+    "source": "Held-out independent test split",
+    "original_file": "cotton_leaf_curl_disease_00112.jpg"
+  },
+  {
+    "filename": "grape_black_rot_sample_1.jpg",
+    "crop": "Grape",
+    "true_label": "Grape Black Rot",
+    "source": "Held-out independent test split",
+    "original_file": "grape_black_rot_00478.jpg"
+  },
+  {
+    "filename": "grape_esca_sample_1.jpg",
+    "crop": "Grape",
+    "true_label": "Grape Esca",
+    "source": "Held-out independent test split",
+    "original_file": "grape_esca_00156.jpg"
+  },
+  {
+    "filename": "grape_healthy_sample_1.jpg",
+    "crop": "Grape",
+    "true_label": "Grape Healthy",
+    "source": "Held-out independent test split",
+    "original_file": "grape_healthy_00022.jpg"
+  },
+  {
+    "filename": "grape_leaf_blight_sample_1.jpg",
+    "crop": "Grape",
+    "true_label": "Grape Leaf Blight",
+    "source": "Held-out independent test split",
+    "original_file": "grape_leaf_blight_00367.jpg"
+  },
+  {
+    "filename": "maize_common_rust_sample_1.jpg",
+    "crop": "Maize",
+    "true_label": "Maize Common Rust",
+    "source": "Held-out independent test split",
+    "original_file": "maize_common_rust_00394.jpg"
+  },
+  {
+    "filename": "maize_gray_leaf_spot_sample_1.jpg",
+    "crop": "Maize",
+    "true_label": "Maize Gray Leaf Spot",
+    "source": "Held-out independent test split",
+    "original_file": "maize_gray_leaf_spot_00235.jpg"
+  },
+  {
+    "filename": "maize_healthy_sample_1.jpg",
+    "crop": "Maize",
+    "true_label": "Maize Healthy",
+    "source": "Held-out independent test split",
+    "original_file": "maize_healthy_00126.jpg"
+  },
+  {
+    "filename": "maize_northern_leaf_blight_sample_1.jpg",
+    "crop": "Maize",
+    "true_label": "Maize Northern Leaf Blight",
+    "source": "Held-out independent test split",
+    "original_file": "maize_northern_leaf_blight_00125.jpg"
+  },
+  {
+    "filename": "pepper_bacterial_spot_sample_1.jpg",
+    "crop": "Pepper",
+    "true_label": "Pepper Bacterial Spot",
+    "source": "Held-out independent test split",
+    "original_file": "pepper_bacterial_spot_00352.jpg"
+  },
+  {
+    "filename": "pepper_healthy_sample_1.jpg",
+    "crop": "Pepper",
+    "true_label": "Pepper Healthy",
+    "source": "Held-out independent test split",
+    "original_file": "pepper_healthy_00245.jpg"
+  },
+  {
+    "filename": "potato_early_blight_sample_1.jpg",
+    "crop": "Potato",
     "true_label": "Potato Early Blight",
-    "source": "PlantVillage held-out test split",
-    "original_file": "e12f2cbd-6ced-45c5-8d83-96e19b92bfdd___RS_Early.B 8367.JPG"
+    "source": "Held-out independent test split",
+    "original_file": "potato_early_blight_00270.jpg"
   },
   {
     "filename": "potato_healthy_sample_1.jpg",
+    "crop": "Potato",
     "true_label": "Potato Healthy",
-    "source": "PlantVillage held-out test split",
-    "original_file": "7e6c8297-dfe1-4826-826e-01d696cc263b___RS_HL 1863.JPG"
+    "source": "Held-out independent test split",
+    "original_file": "potato_healthy_00048.jpg"
   },
   {
-    "filename": "potato_healthy_sample_2.jpg",
-    "true_label": "Potato Healthy",
-    "source": "PlantVillage held-out test split",
-    "original_file": "3c0d6888-c7e1-4cf8-9c25-9a0b8c62ba72___RS_HL 1780.JPG"
+    "filename": "potato_late_blight_sample_1.jpg",
+    "crop": "Potato",
+    "true_label": "Potato Late Blight",
+    "source": "Held-out independent test split",
+    "original_file": "potato_late_blight_00006.jpg"
+  },
+  {
+    "filename": "rice_bacterial_leaf_blight_sample_1.jpg",
+    "crop": "Rice",
+    "true_label": "Rice Bacterial Leaf Blight",
+    "source": "Held-out independent test split",
+    "original_file": "rice_bacterial_leaf_blight_00242.jpg"
+  },
+  {
+    "filename": "rice_brown_spot_sample_1.jpg",
+    "crop": "Rice",
+    "true_label": "Rice Brown Spot",
+    "source": "Held-out independent test split",
+    "original_file": "rice_brown_spot_00259.jpg"
+  },
+  {
+    "filename": "rice_healthy_sample_1.jpg",
+    "crop": "Rice",
+    "true_label": "Rice Healthy",
+    "source": "Held-out independent test split",
+    "original_file": "rice_healthy_00345.jpg"
+  },
+  {
+    "filename": "rice_leaf_blast_sample_1.jpg",
+    "crop": "Rice",
+    "true_label": "Rice Leaf Blast",
+    "source": "Held-out independent test split",
+    "original_file": "rice_leaf_blast_00097.jpg"
+  },
+  {
+    "filename": "soybean_bacterial_blight_sample_1.jpg",
+    "crop": "Soybean",
+    "true_label": "Soybean Bacterial Blight",
+    "source": "Held-out independent test split",
+    "original_file": "soybean_bacterial_blight_00052.jpg"
+  },
+  {
+    "filename": "soybean_healthy_sample_1.jpg",
+    "crop": "Soybean",
+    "true_label": "Soybean Healthy",
+    "source": "Held-out independent test split",
+    "original_file": "soybean_healthy_00055.jpg"
+  },
+  {
+    "filename": "soybean_rust_sample_1.jpg",
+    "crop": "Soybean",
+    "true_label": "Soybean Rust",
+    "source": "Held-out independent test split",
+    "original_file": "soybean_rust_00029.jpg"
+  },
+  {
+    "filename": "sugarcane_healthy_sample_1.jpg",
+    "crop": "Sugarcane",
+    "true_label": "Sugarcane Healthy",
+    "source": "Held-out independent test split",
+    "original_file": "sugarcane_healthy_00002.jpg"
+  },
+  {
+    "filename": "sugarcane_mosaic_disease_sample_1.jpg",
+    "crop": "Sugarcane",
+    "true_label": "Sugarcane Mosaic Disease",
+    "source": "Held-out independent test split",
+    "original_file": "sugarcane_mosaic_disease_00317.jpg"
+  },
+  {
+    "filename": "sugarcane_red_rot_sample_1.jpg",
+    "crop": "Sugarcane",
+    "true_label": "Sugarcane Red Rot",
+    "source": "Held-out independent test split",
+    "original_file": "sugarcane_red_rot_00313.jpg"
+  },
+  {
+    "filename": "sugarcane_rust_sample_1.jpg",
+    "crop": "Sugarcane",
+    "true_label": "Sugarcane Rust",
+    "source": "Held-out independent test split",
+    "original_file": "sugarcane_rust_00267.jpg"
+  },
+  {
+    "filename": "tomato_bacterial_spot_sample_1.jpg",
+    "crop": "Tomato",
+    "true_label": "Tomato Bacterial Spot",
+    "source": "Held-out independent test split",
+    "original_file": "tomato_bacterial_spot_00134.jpg"
   },
   {
     "filename": "tomato_early_blight_sample_1.jpg",
+    "crop": "Tomato",
     "true_label": "Tomato Early Blight",
-    "source": "PlantVillage held-out test split",
-    "original_file": "fcf97241-bd84-4829-b326-72590a3f4f59___RS_Erly.B 7555.JPG"
-  },
-  {
-    "filename": "tomato_early_blight_sample_2.jpg",
-    "true_label": "Tomato Early Blight",
-    "source": "PlantVillage held-out test split",
-    "original_file": "b63549aa-e944-482e-9329-3b1fb95f92c8___RS_Erly.B 9597.JPG"
+    "source": "Held-out independent test split",
+    "original_file": "tomato_early_blight_00179.jpg"
   },
   {
     "filename": "tomato_healthy_sample_1.jpg",
+    "crop": "Tomato",
     "true_label": "Tomato Healthy",
-    "source": "PlantVillage held-out test split",
-    "original_file": "d984f436-1fde-4221-9563-82f55a42b545___RS_HL 0217.JPG"
+    "source": "Held-out independent test split",
+    "original_file": "tomato_healthy_00393.jpg"
   },
   {
-    "filename": "tomato_healthy_sample_2.jpg",
-    "true_label": "Tomato Healthy",
-    "source": "PlantVillage held-out test split",
-    "original_file": "cbb3f283-baaa-40b1-9e46-3414d8f74f99___GH_HL Leaf 231.1.JPG"
+    "filename": "tomato_late_blight_sample_1.jpg",
+    "crop": "Tomato",
+    "true_label": "Tomato Late Blight",
+    "source": "Held-out independent test split",
+    "original_file": "tomato_late_blight_00429.jpg"
+  },
+  {
+    "filename": "tomato_leaf_mold_sample_1.jpg",
+    "crop": "Tomato",
+    "true_label": "Tomato Leaf Mold",
+    "source": "Held-out independent test split",
+    "original_file": "tomato_leaf_mold_00041.jpg"
+  },
+  {
+    "filename": "tomato_mosaic_virus_sample_1.jpg",
+    "crop": "Tomato",
+    "true_label": "Tomato Mosaic Virus",
+    "source": "Held-out independent test split",
+    "original_file": "tomato_mosaic_virus_00072.jpg"
+  },
+  {
+    "filename": "tomato_septoria_leaf_spot_sample_1.jpg",
+    "crop": "Tomato",
+    "true_label": "Tomato Septoria Leaf Spot",
+    "source": "Held-out independent test split",
+    "original_file": "tomato_septoria_leaf_spot_00045.jpg"
+  },
+  {
+    "filename": "tomato_spider_mite_damage_sample_1.jpg",
+    "crop": "Tomato",
+    "true_label": "Tomato Spider Mite Damage",
+    "source": "Held-out independent test split",
+    "original_file": "tomato_spider_mite_damage_00405.jpg"
+  },
+  {
+    "filename": "tomato_target_spot_sample_1.jpg",
+    "crop": "Tomato",
+    "true_label": "Tomato Target Spot",
+    "source": "Held-out independent test split",
+    "original_file": "tomato_target_spot_00322.jpg"
+  },
+  {
+    "filename": "tomato_yellow_leaf_curl_virus_sample_1.jpg",
+    "crop": "Tomato",
+    "true_label": "Tomato Yellow Leaf Curl Virus",
+    "source": "Held-out independent test split",
+    "original_file": "tomato_yellow_leaf_curl_virus_00342.jpg"
+  },
+  {
+    "filename": "wheat_brown_rust_sample_1.jpg",
+    "crop": "Wheat",
+    "true_label": "Wheat Brown Rust",
+    "source": "Held-out independent test split",
+    "original_file": "wheat_brown_rust_00075.jpg"
+  },
+  {
+    "filename": "wheat_healthy_sample_1.jpg",
+    "crop": "Wheat",
+    "true_label": "Wheat Healthy",
+    "source": "Held-out independent test split",
+    "original_file": "wheat_healthy_00191.jpg"
+  },
+  {
+    "filename": "wheat_yellow_rust_sample_1.jpg",
+    "crop": "Wheat",
+    "true_label": "Wheat Yellow Rust",
+    "source": "Held-out independent test split",
+    "original_file": "wheat_yellow_rust_00106.jpg"
   }
 ]
