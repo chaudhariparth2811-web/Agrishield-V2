@@ -113,10 +113,22 @@ def _compute_laplacian_variance(gray: np.ndarray) -> float:
     return float(np.var(lap))
 
 
+def _compute_spatial_correlation(gray: np.ndarray) -> float:
+    """Compute horizontal adjacent-pixel correlation to distinguish real photos from random static."""
+    left = gray[:, :-1].ravel()
+    right = gray[:, 1:].ravel()
+    std_l = float(np.std(left))
+    std_r = float(np.std(right))
+    if std_l < 1e-5 or std_r < 1e-5:
+        return 1.0
+    corr = float(np.mean((left - np.mean(left)) * (right - np.mean(right))) / (std_l * std_r))
+    return corr
+
+
 def _compute_foliage_pixel_ratio(rgb_arr: np.ndarray) -> tuple[float, float]:
     """
-    Estimate fraction of pixels matching plant leaf hues (green, olive, chlorotic yellow,
-    or necrotic brown) vs non-foliage scenes (blue sky, skin/gray concrete, neon/black).
+    Estimate fraction of pixels matching plant leaf hues (green, olive, chlorotic yellow-green)
+    vs non-foliage scenes (blue sky, skin/peach tones, gray concrete, neon/black).
     """
     norm = rgb_arr.astype(np.float32) / 255.0
     r, g, b = norm[..., 0], norm[..., 1], norm[..., 2]
@@ -125,7 +137,6 @@ def _compute_foliage_pixel_ratio(rgb_arr: np.ndarray) -> tuple[float, float]:
     delta = max_c - min_c
     sat = np.where(max_c > 1e-5, delta / np.maximum(max_c, 1e-5), 0.0)
 
-    # Hue in [0, 360)
     hue = np.zeros_like(max_c)
     mask_nz = delta > 1e-5
     r_eq = mask_nz & (max_c == r)
@@ -135,10 +146,9 @@ def _compute_foliage_pixel_ratio(rgb_arr: np.ndarray) -> tuple[float, float]:
     hue[g_eq] = 60.0 * (((b[g_eq] - r[g_eq]) / delta[g_eq]) + 2.0)
     hue[b_eq] = 60.0 * (((r[b_eq] - g[b_eq]) / delta[b_eq]) + 4.0)
 
-    # Plant leaf tones span yellow-brown lesions (~22 deg) through green (~165 deg),
-    # with meaningful saturation and non-black luminance.
-    foliage_hue_mask = (hue >= 20.0) & (hue <= 165.0) & (sat >= 0.12) & (max_c >= 0.10)
-    # Also allow excess-green index (2G - R - B > 0.03) for pale/studio leaves
+    # Plant chlorophyll/yellow-green leaf tones span ~34 deg (golden-yellow) to ~165 deg (deep green),
+    # intentionally excluding peach/orange human skin tones (~15-32 deg).
+    foliage_hue_mask = (hue >= 34.0) & (hue <= 165.0) & (sat >= 0.12) & (max_c >= 0.10)
     exg_mask = (2.0 * g - r - b) > 0.03
     combined = foliage_hue_mask | exg_mask
     return float(np.mean(combined)), float(np.mean(sat))
@@ -153,7 +163,7 @@ def assess_image_quality(
     min_contrast: float = 10.0,
     min_foliage_ratio: float = MIN_GREEN_Foliage_RATIO,
 ) -> ImageQualityReport:
-    """Evaluate image dimensions, lighting, blur, contrast, and leaf-color presence."""
+    """Evaluate image dimensions, lighting, blur, contrast, noise structure, and leaf-color presence."""
     w, h = rgb_image.size
     reasons: list[str] = []
     warnings: list[str] = []
@@ -168,11 +178,13 @@ def assess_image_quality(
     gray = 0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]
 
     mean_brightness = float(np.mean(gray))
+    p90_brightness = float(np.percentile(gray, 90))
     contrast_std = float(np.std(gray))
     blur_score = _compute_laplacian_variance(gray)
+    spatial_corr = _compute_spatial_correlation(gray)
     foliage_ratio, sat_mean = _compute_foliage_pixel_ratio(arr)
 
-    if mean_brightness < min_brightness:
+    if mean_brightness < min_brightness and p90_brightness < 38.0:
         reasons.append(
             f"Image is too dark (mean luminance {mean_brightness:.1f}/255). "
             "Retake the photograph in clear daylight."
@@ -187,6 +199,11 @@ def assess_image_quality(
             f"Image lacks visual detail or is nearly uniform (contrast std {contrast_std:.1f})."
         )
 
+    if spatial_corr < 0.35:
+        reasons.append(
+            f"Image exhibits uncorrelated pixel noise rather than natural leaf structure (corr={spatial_corr:.2f})."
+        )
+
     if blur_score < blur_threshold:
         reasons.append(
             f"Image appears severely blurry or out of focus (sharpness score {blur_score:.1f})."
@@ -196,7 +213,7 @@ def assess_image_quality(
 
     if foliage_ratio < min_foliage_ratio:
         reasons.append(
-            f"Very little green/yellow-brown plant foliage detected ({foliage_ratio * 100:.1f}%). "
+            f"Very little green/yellow-green plant foliage detected ({foliage_ratio * 100:.1f}%). "
             "This may be a non-leaf photo (person, animal, vehicle, document, or indoor scene)."
         )
 
@@ -227,7 +244,7 @@ def compute_prediction_entropy(probabilities: dict[str, float]) -> float:
 def evaluate_ood_and_rejection(
     probabilities: dict[str, float],
     quality: ImageQualityReport,
-    min_confidence: float = 0.45,
+    min_confidence: float = 0.55,
     max_entropy: float = OOD_ENTROPY_THRESHOLD,
     num_classes: int = 46,
 ) -> tuple[bool, str | None]:

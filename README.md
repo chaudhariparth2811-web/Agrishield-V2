@@ -29,10 +29,11 @@
 
 - **Curated Dataset:** `46,969` raw valid images cleaned (`4` corrupt, `807` exact duplicates, `854` near-duplicates removed) -> **`19,663`** curated images (`13,817` train / `2,998` validation / `2,848` unseen test).
 - **V2 Model (`MobileNetV2`, `24.65 MB`):**
-  - **Unseen Test Accuracy:** **90.98%** (`2,848` test images across 46 classes)
-  - **Macro F1:** **90.51%** | **Weighted F1:** **90.90%**
-  - **External Real-World Domain Test (`PlantDoc`, 185 images / 21 classes):** `14.59%` accuracy (`17.45%` Macro F1), documenting studio-to-field domain shift.
-- **V1 Historical Baseline (Preserved in `models/v1/` & `D:\AgriShield_V1_Backup`):** `98.93%` test accuracy on 4 Tomato/Potato classes (`3,743` images).
+  - **Unseen Test Accuracy:** **92.13%** (`2,848` test images across 46 classes, 12 crops)
+  - **Macro F1:** **91.72%** | **Weighted F1:** **92.08%** | **Test Loss:** `0.2609`
+  - **Single-Image CPU Inference Latency:** `3,386.13 ms` (measured standalone via eager forward pass on Intel Core Ultra 5 135U CPU)
+  - **External Real-World Domain Test (`PlantDoc`, 185 images / 21 classes):** `13.51%` accuracy (`15.92%` Macro F1), documenting studio-to-field domain shift.
+- **V1 Historical Baseline (Preserved in `models/v1/`, `D:\AgriShield`, & `D:\AgriShield_V1_Backup`):** `98.93%` test accuracy on 4 Tomato/Potato classes (`3,743` images).
 
 ---
 
